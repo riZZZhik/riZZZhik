@@ -1,40 +1,121 @@
-\documentclass[margin,line]{res}
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesans}
+\usepackage{microtype,enumitem,xcolor,hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfinterwordspaceon
+\pdfinfoomitdate=1
+\pdftrailerid{}
 
-\usepackage{hyperref}
-\usepackage{fancyhdr}
-\usepackage{enumitem}
-
-\pagestyle{fancy}
-\fancyhf{}
-\rfoot{{\footnotesize Curriculum Vitae, Dmitry Barsukov, \thepage}}
-\renewcommand{\headrulewidth}{0pt}
-
-\hypersetup{
-    colorlinks=true,
-    urlcolor=cyan,
-    pdftitle={Dmitry Barsukov CV},
-    pdfauthor={Dmitry Barsukov},
-}
+\definecolor{ink}{HTML}{15283C}
+\definecolor{body}{HTML}{26394A}
+\definecolor{muted}{HTML}{4B6071}
+\definecolor{accent}{HTML}{006C70}
+\definecolor{line}{HTML}{B9D2D1}
+\hypersetup{colorlinks,urlcolor=accent,pdfauthor={Dmitry Barsukov},
+  pdftitle={Dmitry Barsukov | Senior Machine Learning Engineer | LLM Inference},
+  pdflang={en}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=13pt,labelsep=6pt,label=\textcolor{accent}{\textbullet},
+  topsep=3pt,partopsep=0pt,itemsep=2pt,parsep=0pt}
+\newcommand{\sep}{\enspace\textcolor{muted}{\textperiodcentered}\enspace}
+\newcommand{\dates}[1]{\hfill{\small\color{muted}#1}}
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{13pt}
+  {\color{accent}\bfseries\textls[70]{\MakeUppercase{#1}}}\par
+  \vspace{2pt}{\color{line}\hrule height .6pt}\vspace{6pt}}
+\newcommand{\company}[1]{{\fontsize{14}{16}\selectfont\bfseries\color{ink}#1}}
+\newcommand{\role}[3]{%
+  \par\addvspace{12pt}\company{#1}\sep\textbf{#2}\dates{#3}\par\nobreak\vspace{2pt}}
+\newcommand{\skill}[2]{\par\addvspace{6pt}\textbf{#1}\par\nobreak #2\par}
 
 \begin{document}
+\color{body}\raggedright
+\fontsize{11.4}{13.6}\selectfont
+{\fontsize{31}{34}\selectfont\bfseries\color{ink}Dmitry Barsukov}\dates{1 / 2}\par
+\vspace{2pt}
+{\fontsize{15}{18}\selectfont\color{accent}Senior Machine Learning Engineer \textbar{} LLM Inference}%
+\dates{Moscow, Russia\sep Remote / Hybrid}\par
+\vspace{6pt}
+\href{https://t.me/riZZZhik}{Telegram @riZZZhik (preferred)}\sep
+\href{mailto:riZZZhik@gmail.com}{riZZZhik@gmail.com}\sep
+\href{https://rizzzhik.com}{rizzzhik.com}\sep
+\href{https://github.com/riZZZhik}{GitHub}\sep
+\href{https://www.linkedin.com/in/rizzzhik/}{LinkedIn}\par
 
-\name{Dmitry Barsukov \vspace*{.1in}}
+\cvsection{Professional summary}
+7+ years in production ML, currently leading LLM inference optimization at T-Bank across hundreds of NVIDIA H100 GPUs. Previously built and led a team developing conversational AI.
 
-\begin{resume}
+\cvsection{Professional experience}
+\role{T-Bank}{Senior Research Developer}{Oct 2025 -- Present}
+{\color{muted}Group of Efficient Runtime and Inference\par}
+\vspace{4pt}
+Own the LLM inference optimization roadmap, define research priorities and coordinate cross-team initiatives while remaining hands-on in implementation and deployment.
+\begin{itemize}
+  \item Designed and deployed distributed KV cache sharing with Mooncake for \textbf{Qwen3.5-397B FP8}, increasing the cache hit rate from \textbf{20\%~to~80\%} and reducing GPU requirements by \textbf{about 40\%}.
+  \item In a production comparison against a cluster without KV cache sharing, achieved \textbf{3.11\texttimes{} the input and output token throughput per node}, with both clusters operating near KV cache capacity and no degradation in p99 end-to-end or inter-token latency.
+  \item Developed and deployed an FP8 quantization pipeline for an in-house LLM using NVIDIA Model Optimizer and TensorRT-LLM, \textbf{doubling token throughput per GPU} without measurable quality loss in evaluation.
+  \item Created and maintain a company-wide SGLang fork for production and research workloads, developing custom runtime patches for distributed KV cache management, performance and reliability.
+  \item Established a unified LLM delivery process across engineering, serving platform and business teams, making delivery progress, ownership and acceptance criteria transparent from initial request through production rollout.
+  \item Systematically evaluated inference engine configurations and open-source optimizations across model, runtime and distributed serving layers.
+\end{itemize}
 
-\section{\sc Contact Information}
+\role{Victory Group}{Machine Learning Team Lead}{Apr 2025 -- Oct 2025}
+\textbf{ML Consultant, part-time}\dates{Oct 2025 -- Dec 2025}\par
+\begin{itemize}
+  \item Hired and mentored a team of four data scientists and ML engineers. Established the team's ML development and deployment practices.
+  \item Led development of a real-time conversational AI system integrating speech recognition, LLMs and speech synthesis, with an estimated \textbf{95\% lower direct cost per minute} than human operators.
+  \item Automated call quality assessment previously performed by a \textbf{10-person QA team} at \textbf{zero additional infrastructure cost} by running inference on idle GPU capacity overnight.
+  \item Built CI/CD pipelines, artifact management, monitoring and alerting. Supported project handover and knowledge transfer as a part-time consultant.
+\end{itemize}
 
-\vspace{.05in}
-\begin{tabular}{@{}p{2.30in}p{3in}}
-Telegram: \href{https://t.me/riZZZhik}{@riZZZhik} (preferred) & Residence: Moscow, Russia \\
-GitHub: \href{https://github.com/riZZZhik}{github.com/riZZZhik} & Open to remote and hybrid full-time jobs\\
-LinkedIn: \href{https://linkedin.com/in/rizzzhik}{linkedin.com/in/riZZZhik} \\
-Email: \href{mailto:riZZZhik@gmail.com}{riZZZhik@gmail.com}
-\end{tabular}
+\role{MTS AI}{Senior Machine Learning Engineer}{Jun 2022 -- Mar 2025}
+\begin{itemize}
+  \item Developed and deployed production speech synthesis and recognition services using Python, Go, PyTorch, NVIDIA Triton Inference Server and Kubernetes.
+  \item Optimized a diffusion-based TTS model on a single NVIDIA A100 MIG 2g.20gb instance. Benchmarks measured \textbf{90 requests/s} and \textbf{120 ms p95 latency}.
+  \item Optimized model architectures and inference pipelines using TensorRT, Triton, OpenVINO, torch.compile, quantization and pruning.
+  \item Automated model deployment and regression tests for quality and performance. Set up monitoring, logging and alerts for production services.
+\end{itemize}
 
-\input{summary.tex}
-\input{experience.tex}
-\input{education.tex}
+\newpage
+\textbf{Dmitry Barsukov}\sep Senior Machine Learning Engineer\dates{2 / 2}\par
+\cvsection{Earlier experience}
+\role{SIRIN}{Machine Learning Engineer}{Mar 2021 -- Jan 2022}
+Independently developed and deployed a computer vision system for automated vehicle access control. Achieved \textbf{99\% recognition accuracy} on Russian license plates and \textbf{90\%} on foreign plates with \textbf{500 ms end-to-end latency} on a four-core CPU.
 
-\end{resume}
+\role{ITMO University}{Middle Machine Learning Engineer}{Jan 2020 -- Dec 2020}
+Developed a building façade segmentation service, owning the complete pipeline from data collection and model training to evaluation and deployment.
+
+\role{SPIIRAS}{Middle Machine Learning Engineer, part-time}{Aug 2018 -- Oct 2020}
+Developed a facial recognition service for employee identification using deep learning and Intel RealSense depth cameras.
+
+\cvsection{Technical skills}
+\skill{Programming}{Python, Go, C++, CUDA C++, Triton, Bash}
+\skill{Inference}{SGLang, vLLM, TensorRT-LLM, TensorRT, OpenVINO, ONNX Runtime}
+\skill{Distributed serving}{Multi-GPU and multi-node inference, KV cache sharing, cache-aware routing, prefill-decode disaggregation, Mooncake, NCCL, RDMA}
+\skill{Optimization}{Quantization, kernel optimization, runtime tuning, CUDA Graphs, torch.compile, NVIDIA~Model~Optimizer}
+\skill{Profiling \& benchmarking}{NVIDIA Nsight Systems \& Compute, PyTorch Profiler, GuideLLM}
+\skill{ML \& infrastructure}{PyTorch, Transformers, Triton Inference Server, Kubernetes, Docker, Linux, CI/CD, Prometheus, Grafana}
+
+\cvsection{Open source}
+Contributor to \href{https://github.com/sgl-project/sglang/pulls?q=is%3Apr+author%3AriZZZhik}{SGLang},
+\href{https://github.com/NVIDIA/TensorRT-LLM/pulls?q=is%3Apr+author%3AriZZZhik+is%3Amerged}{NVIDIA TensorRT-LLM}
+and \href{https://github.com/kvcache-ai/Mooncake/pulls?q=is%3Apr+author%3AriZZZhik+is%3Amerged}{Mooncake}.
+
+\cvsection{Conference talks}
+\textbf{Data Fest 2026}\sep Open Data Science\dates{Moscow, May 2026}\par
+\href{https://www.youtube.com/watch?v=rRMQ3zbj-BE}{LLM Inference: inter-model vs runtime vs system design optimizations}\par
+Presented production case studies on FP8 quantization, runtime optimization and distributed KV cache sharing, covering trade-offs between performance, infrastructure costs and model quality.
+
+\cvsection{Education}
+\textbf{HSE University}\sep Moscow, Russia\dates{Sep 2023 -- Jun 2027 (expected)}\par
+BSc in Applied Mathematics and Informatics (AMI)\sep GPA \textbf{3.7/4.0}
+
+\cvsection{Languages}
+\textbf{Russian} (native)\sep \textbf{English} (advanced, C1)
+
 \end{document}
