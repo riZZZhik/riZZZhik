@@ -1,33 +1,22 @@
-<div align="center">
- <h1>
-    <img src="https://github.com/blackcater/blackcater/raw/main/images/Hi.gif" height="24"/>
-    Hi, I am Dmitry Barsukoff
-    <img src="https://github.com/blackcater/blackcater/raw/main/images/Hi.gif" height="24"/>
- </h1>
- <h2>Teaching computers to chat, see, hear, and speak.</h2>
-</div>
+<h1 align="center">Dmitry Barsukov 👋</h1>
 
-## Currently
+<p align="center">
+  <strong>Senior Machine Learning Engineer · LLM Inference</strong>
+</p>
 
-Optimizing high-scale LLM inference @ [TBank](https://www.tbank.ru/).
+<p align="center">
+  <a href="https://rizzzhik.com">rizzzhik.com</a> &nbsp;·&nbsp;
+  <a href="https://github.com/riZZZhik/riZZZhik/blob/main/cv.pdf">CV (PDF)</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/rizzzhik/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://t.me/riZZZhik">Telegram</a> &nbsp;·&nbsp;
+  <a href="mailto:riZZZhik@gmail.com">Email</a>
+</p>
 
-## Contact
+<p align="center">
+  I lead LLM inference optimization at <a href="https://www.tbank.ru/">T-Bank</a>.<br>
+  I work on distributed serving, inference runtimes and GPU performance.
+</p>
 
-[![CV](https://img.shields.io/badge/CV-PDF-informational?style=flat&logo=readthedocs&logoColor=white)](https://github.com/riZZZhik/riZZZhik/blob/main/cv.pdf)
-[![Telegram](https://img.shields.io/badge/Telegram-riZZZhik-informational?style=flat&logo=Telegram)](https://t.me/riZZZhik)
-[![Email](https://img.shields.io/badge/Email-riZZZhik%40gmail.com-informational?style=flat&logo=GMail&logoColor=white)](mailto:riZZZhik@gmail.com4)
-
-## <img src="https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/github.svg" alt="Node" width=24> My GitHub Activity
-
-<!--START_SECTION:activity-->
-
-1. ℹ️ Labeled PR [#7](https://github.com/riZZZhik/Mooncake/pull/7) in [riZZZhik/Mooncake](https://github.com/riZZZhik/Mooncake)
-2. ℹ️ Unlabeled PR [#7](https://github.com/riZZZhik/Mooncake/pull/7) in [riZZZhik/Mooncake](https://github.com/riZZZhik/Mooncake)
-3. 🗣 Commented on [#44513](https://github.com/sgl-project/sglang/pull/44513#issuecomment-6661352642) in [sgl-project/sglang](https://github.com/sgl-project/sglang)
-4. 💪 Opened PR [#7](https://github.com/riZZZhik/Mooncake/pull/7) in [riZZZhik/Mooncake](https://github.com/riZZZhik/Mooncake)
-5. ℹ️ Labeled PR [#7](https://github.com/riZZZhik/Mooncake/pull/7) in [riZZZhik/Mooncake](https://github.com/riZZZhik/Mooncake)
-<!--END_SECTION:activity-->
-
-<div align="center">
-   <img width="50%" alt="super_dog" src="https://media.giphy.com/media/vzO0Vc8b2VBLi/giphy.gif">
-</div>
+<p align="center">
+  <img width="320" alt="Super dog" src="https://media.giphy.com/media/vzO0Vc8b2VBLi/giphy.gif">
+</p>
