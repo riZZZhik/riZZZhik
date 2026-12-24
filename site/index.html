@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dmitry Barsukov — Senior Machine Learning Engineer • LLM Inference</title>
+  <meta name="description" content="Dmitry Barsukov leads LLM inference optimization at T-Bank. Distributed serving, GPU performance, open-source contributions and talks.">
+  <link rel="icon" href="assets/portrait.webp">
+  <link rel="preload" href="assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to experience</a>
+  <header>
+    <img src="assets/portrait.webp" alt="Dmitry Barsukov" width="640" height="640">
+    <div class="identity">
+      <h1>Dmitry Barsukov</h1>
+      <p>Senior Machine Learning Engineer <span>•</span> LLM&nbsp;Inference</p>
+    </div>
+    <a class="pdf" href="https://raw.githubusercontent.com/riZZZhik/riZZZhik/main/cv.pdf">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/>
+      </svg>CV (PDF)
+    </a>
+    <p class="intro">I lead LLM inference optimization at T-Bank across hundreds of NVIDIA H100 GPUs. In 7+ years of production ML, I’ve built speech and computer vision services and led a conversational AI team.</p>
+    <nav aria-label="Contact">
+      <a href="https://t.me/riZZZhik">Telegram</a>
+      <a href="mailto:riZZZhik@gmail.com">Email</a>
+      <a href="https://github.com/riZZZhik">GitHub</a>
+      <a href="https://www.linkedin.com/in/rizzzhik/">LinkedIn</a>
+    </nav>
+    <p class="location">Moscow • Remote / Hybrid</p>
+  </header>
+
+  <main id="work">
+    <section>
+      <h2>Current work</h2>
+      <article>
+        <div class="heading">
+          <h3>T-Bank</h3>
+          <p class="date">Oct 2025 – Present</p>
+        </div>
+        <p class="role">Senior Research Developer • Group of Efficient Runtime and Inference</p>
+        <p>I own the LLM inference optimization roadmap, set research priorities and coordinate work across teams. I also implement and deploy changes to the serving stack.</p>
+        <ul>
+          <li><strong>Distributed KV cache.</strong> I designed and deployed a KV cache sharing system using Mooncake for Qwen3.5-397B FP8, raising the cache hit rate from <b>20%&nbsp;to&nbsp;80%</b> and reducing GPU requirements by <b>about 40%</b>.</li>
+          <li><strong>Production throughput.</strong> In a separate comparison, the cluster with KV cache sharing achieved <b>3.11× the throughput per node</b> of the cluster without sharing for both input and output tokens. Both clusters ran near KV cache capacity, with no degradation in p99 end-to-end or inter-token latency.</li>
+          <li><strong>FP8 quantization.</strong> I built a pipeline with NVIDIA Model Optimizer and TensorRT-LLM that <b>doubled token throughput per GPU</b> for an in-house LLM with no measurable quality loss in evaluation.</li>
+        </ul>
+        <p>I created and maintain T-Bank’s company-wide SGLang fork for production and research. I evaluate runtime configurations and open-source optimizations, and develop patches for distributed caching, performance and reliability.</p>
+        <p>I established a unified LLM delivery process across engineering, serving platform and business teams, making delivery progress, ownership and acceptance criteria transparent from initial request through production rollout.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Open source &amp; talks</h2>
+      <p>Contributor to <a href="https://github.com/sgl-project/sglang/pulls?q=is%3Apr+author%3AriZZZhik">SGLang</a>,
+        <a href="https://github.com/NVIDIA/TensorRT-LLM/pulls?q=is%3Apr+author%3AriZZZhik+is%3Amerged">NVIDIA TensorRT-LLM</a> and
+        <a href="https://github.com/kvcache-ai/Mooncake/pulls?q=is%3Apr+author%3AriZZZhik+is%3Amerged">Mooncake</a>.</p>
+      <article>
+        <div class="heading">
+          <h3>Data Fest 2026</h3>
+          <p class="date">Moscow • May 2026</p>
+        </div>
+        <a href="https://www.youtube.com/watch?v=rRMQ3zbj-BE">LLM Inference: inter-model vs runtime vs system design optimizations ↗</a>
+        <p>At Open Data Science’s Data Fest, I presented production case studies on FP8 quantization, runtime tuning and distributed KV cache sharing, comparing their effects on cost, performance and model quality.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Previous experience</h2>
+      <article>
+        <h3>Victory Group</h3>
+        <div class="heading"><p class="role">Machine Learning Team Lead</p><p class="date">Apr 2025 – Oct 2025</p></div>
+        <div class="heading"><p class="role">ML Consultant, part-time</p><p class="date">Oct 2025 – Dec 2025</p></div>
+        <p>I hired and mentored four data scientists and ML engineers. I led development of a real-time voice agent combining speech recognition, LLMs and speech synthesis. Its estimated direct cost per minute was <b>95% lower</b> than that of human operators.</p>
+        <p>I automated call reviews previously handled by a <b>10-person QA team</b>. Running inference overnight on idle GPUs added no infrastructure cost. I set up CI/CD, artifact management and monitoring, then stayed on part-time to help the team take over.</p>
+      </article>
+      <article>
+        <div class="heading"><h3>MTS AI</h3><p class="date">Jun 2022 – Mar 2025</p></div>
+        <p class="role">Senior Machine Learning Engineer</p>
+        <p>I developed and deployed speech synthesis and recognition services with Python, Go, PyTorch, Triton Inference Server and Kubernetes. For a diffusion-based TTS model on an NVIDIA A100 MIG 2g.20gb instance, benchmarks measured <b>90 requests/s</b> and <b>120 ms p95 latency</b>.</p>
+        <p>I optimized models with TensorRT, OpenVINO, torch.compile, quantization and pruning, and automated deployment and regression tests for quality and performance.</p>
+      </article>
+      <article>
+        <div class="heading"><h3>SIRIN</h3><p class="date">Mar 2021 – Jan 2022</p></div>
+        <p class="role">Machine Learning Engineer</p>
+        <p>As the sole developer, I built a vehicle access control service that recognized Russian license plates with <b>99% accuracy</b> and foreign plates with <b>90% accuracy</b>. End-to-end processing took 500 ms on four CPU cores.</p>
+      </article>
+      <article>
+        <div class="heading"><h3>ITMO University</h3><p class="date">Jan 2020 – Dec 2020</p></div>
+        <p class="role">Middle Machine Learning Engineer</p>
+        <p>I developed a service for segmenting building façades, from data collection and training to evaluation and deployment.</p>
+      </article>
+      <article>
+        <div class="heading"><h3>SPIIRAS</h3><p class="date">Aug 2018 – Oct 2020</p></div>
+        <p class="role">Middle Machine Learning Engineer, part-time</p>
+        <p>I developed a facial recognition service for employee identification using deep learning and Intel RealSense depth cameras.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Technical expertise</h2>
+      <dl>
+        <dt>Programming</dt><dd>Python, Go, C++, CUDA C++, Triton, Bash</dd>
+        <dt>Inference</dt><dd>SGLang, vLLM, TensorRT-LLM, TensorRT, OpenVINO, ONNX Runtime</dd>
+        <dt>Distributed serving</dt><dd>Multi-GPU and multi-node inference, KV cache sharing, cache-aware routing, prefill-decode disaggregation, Mooncake, NCCL, RDMA</dd>
+        <dt>Optimization</dt><dd>Quantization, kernel optimization, runtime tuning, CUDA Graphs, torch.compile, NVIDIA Model Optimizer</dd>
+        <dt>Profiling &amp; benchmarking</dt><dd>NVIDIA Nsight Systems &amp; Compute, PyTorch Profiler, GuideLLM</dd>
+        <dt>ML &amp; infrastructure</dt><dd>PyTorch, Transformers, Triton Inference Server, Kubernetes, Docker, Linux, CI/CD, Prometheus, Grafana</dd>
+      </dl>
+    </section>
+    <section>
+      <h2>Education &amp; languages</h2>
+      <div class="heading"><h3>HSE University</h3><p class="date">Sep 2023 – Jun 2027 (expected)</p></div>
+      <p>BSc in Applied Mathematics and Informatics (AMI) • Moscow • GPA 3.7/4.0</p>
+      <p>Russian (native) • English (advanced, C1)</p>
+    </section>
+  </main>
+  <footer>
+    <a href="https://t.me/riZZZhik">Telegram @riZZZhik (preferred)</a>
+    <a href="mailto:riZZZhik@gmail.com">riZZZhik@gmail.com</a>
+  </footer>
+</body>
+</html>
